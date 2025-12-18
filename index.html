@@ -1,0 +1,67 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body style="background-color: black; color: white;">
+  <h1 id="header1">Light Bulb</h1>
+  <img id="bulb" src="resources/images/pic_bulb-off.gif">
+  <button id="light-on">Turn Light On</button>
+  <button id="light-off">Turn Light Off</button>
+  <button id="remove-img">Remove Image</button>
+  <button id="add-img">Add Image</button>
+  <button id="add-style">Add Style</button>
+  <script>
+    const lightOn = document.getElementById("light-on");
+    const bulbImg = document.getElementById("bulb");
+    const lightOff = document.getElementById("light-off");
+    const removeImg = document.getElementById("remove-img");
+    const addImg = document.getElementById("add-img");
+
+    const header1 = document.getElementById("header1");
+    const addStyle = document.getElementById("add-style");
+
+    addStyle.onclick = function() {
+      const styleTag = document.createElement("style");
+      styleTag.innerText = `button {
+        background-color: orange;
+        border: none;
+        padding: 8px 12px;
+        color: white;
+        margin: 4px;
+        border-radius: 8px;
+      }`;
+
+      document.body.appendChild(styleTag);
+    }
+
+    lightOn.onclick = function() {
+      bulbImg.src = "resources/images/pic_bulb-on.gif";
+      document.body.style.backgroundColor = "violet";
+      header1.innerText = "Light On";
+    }
+
+    lightOff.onclick = function() {
+      bulbImg.src = "resources/images/pic_bulb-off.gif";
+      document.body.style.backgroundColor = "black";
+      header1.innerText = "Light Off";
+    }
+
+    removeImg.onclick = function() {
+      bulbImg.remove();
+    }
+
+    addImg.onclick = function() {
+      const img = document.createElement("img");
+      img.src = "resources/images/pic_bulb-off.gif";
+
+      document.body.appendChild(img);
+    }
+
+    
+  </script>
+</body>
+</html>
